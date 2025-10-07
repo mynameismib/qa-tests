@@ -4,7 +4,7 @@ process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 import fetch from 'node-fetch';
 
 const tokenEndpoint = 'https://api.allianz-trade.com/v1/idp/oauth2/authorize';
-const apiKeyProd = 'YmVuaWFtaW4ubWFjaW5hLmV4dEBhbGxpYW56LXRyYWRlLmNvbTpxSjYsR1c1dENUSzk=';
+const apiKeyProd = '<your bearer token here>';
 
 let bearerToken = '';
 let tokenExpiresAt = 0;
@@ -13,7 +13,7 @@ async function delay(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// funcție pentru generarea token-ului
+// Generate the tocken
 async function generateToken() {
   console.log('🔐 Generating new bearer token...');
   const response = await fetch(tokenEndpoint, {
@@ -31,7 +31,7 @@ async function generateToken() {
   console.log(`✅ Token acquired. Expires in ${data.expires_in} seconds`);
 }
 
-// funcție care returnează tokenul curent, regenerându-l dacă e aproape expirat
+// Regenerate the token if almost expired
 export async function getToken() {
   const now = Math.floor(Date.now() / 1000);
   if (!bearerToken || now >= tokenExpiresAt - 60) {
