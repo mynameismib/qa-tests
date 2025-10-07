@@ -1,12 +1,20 @@
 import { test, expect, request } from '@playwright/test';
 import { getToken } from './tokenManager';
+import dotenv from 'dotenv';
+
+dotenv.config();
+if (!process.env.BASE_URL) {
+  throw new Error('❌ Missing BASE_URL in .env file!');
+}
+
+
 
 test('GET user by externalId', async () => {
   
     const token = await getToken();
 
     const apiContext = await request.newContext({
-    baseURL: 'https://api.allianz-trade.com/idp/v2',
+    baseURL: process.env.BASE_URL,
     extraHTTPHeaders: {
       'Authorization': `Bearer ${token}`,
       'Accept': 'application/json'

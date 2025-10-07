@@ -6,7 +6,7 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
-const tokenEndpoint = 'https://api.allianz-trade.com/v1/idp/oauth2/authorize';
+const tokenEndpoint = process.env.TOKEN_ENDPOINT;
 const apiKeyProd = process.env.API_KEY_PROD;
 
 let bearerToken = '';
