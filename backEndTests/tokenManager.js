@@ -2,9 +2,12 @@
 process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';
 
 import fetch from 'node-fetch';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const tokenEndpoint = 'https://api.allianz-trade.com/v1/idp/oauth2/authorize';
-const apiKeyProd = '<your bearer token here>';
+const apiKeyProd = process.env.API_KEY_PROD;
 
 let bearerToken = '';
 let tokenExpiresAt = 0;
