@@ -3,29 +3,61 @@ const os = require('os');
 const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
-  testDir: './frontTests',          // folderul cu testele
   timeout: 300000,
-  use: {
-    headless: false,            // vezi browserul când rulează testul
-    ignoreHTTPSErrors: true,    // ignoră problemele cu certificatele
-    viewport: { width: 1280, height: 720 },
-    launchOptions: {
-    args: ['--ignore-certificate-errors']
-    }
-  },
-
   projects: [
+    // BACKEND TESTS (API)
     {
-      name: 'chromium',
-      use: { browserName: 'chromium' },
+      name: 'backend',
+      testDir: './backEndTests',
+      use: {
+        // fără browser — doar API testing
+        baseURL: process.env.BASE_URL,
+      },
+    },
+
+    // FRONTEND TESTS (UI)
+    {
+      name: 'frontend-chromium',
+      testDir: './frontTests',
+      use: {
+        browserName: 'chromium',
+        headless: false,
+        ignoreHTTPSErrors: true,
+        viewport: { width: 1280, height: 720 },
+        launchOptions: {
+          args: ['--ignore-certificate-errors'],
+        },
+      },
     },
     {
-      name: 'firefox',
-      use: { browserName: 'firefox' },
+      name: 'frontend-firefox',
+      testDir: './frontTests',
+      use: {
+        browserName: 'firefox',
+        headless: false,
+        ignoreHTTPSErrors: true,
+        viewport: { width: 1280, height: 720 },
+        launchOptions: {
+          args: ['--ignore-certificate-errors'],
+        },
+      },
     },
-    ...(os.platform() === 'darwin' ? [{
-      name: 'webkit',
-      use: { browserName: 'webkit' },
-     }] : [])
-  ]
+    ...(os.platform() === 'darwin'
+      ? [
+          {
+            name: 'frontend-webkit',
+            testDir: './frontTests',
+            use: {
+              browserName: 'webkit',
+              headless: false,
+              ignoreHTTPSErrors: true,
+              viewport: { width: 1280, height: 720 },
+              launchOptions: {
+                args: ['--ignore-certificate-errors'],
+              },
+            },
+          },
+        ]
+      : []),
+  ],
 });
