@@ -1,0 +1,10 @@
+🔐 Generating new bearer token...
+✅ Token acquired. Expires in 2976 seconds
+Body: [
+  {
+    userId: 'eh-sdk-users/beniamin.macina.ext@allianz-trade.com',
+    userName: 'eh-sdk-users/beniamin.macina.ext@allianz-trade.com',
+    enterpriseUser: { initialGroup: 'EH-SDK-USERS' },
+    externalId: '101580730'
+  }
+]

@@ -4,6 +4,12 @@ const { defineConfig } = require('@playwright/test');
 
 module.exports = defineConfig({
   timeout: 300000,
+
+  reporter: [
+    ['list'],
+    ['allure-playwright']
+  ],
+
   projects: [
     // BACKEND TESTS (API)
     {
