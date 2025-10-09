@@ -85,4 +85,101 @@ test.describe('Calculator page full test', () => {
 
     });
 
+    test('Wrong scenario - letters instead of numbers', async () => {
+        // Fill the fields and click calculate for 'Add' method
+        await calculatorPage.buildSelector('Prototype');
+        await calculatorPage.fillNumbers('asd', 'asd');
+        await calculatorPage.selectOperationDropdown.selectOption('Add'); 
+        await calculatorPage.calculate();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        let result = await calculatorPage.getResult();
+        expect(result).toBe('');
+
+        await calculatorPage.clickClear();
+        await calculatorPage.fillNumbers('/*', '/*'); 
+        await calculatorPage.calculate();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        result = await calculatorPage.getResult();
+        expect(result).toBe('');
+
+
+        // Fill the fields and click calculate for 'Subtract' method
+        await calculatorPage.clickClear();
+        await calculatorPage.buildSelector('Prototype');
+        await calculatorPage.fillNumbers('asd', 'asd');
+        await calculatorPage.selectOperationDropdown.selectOption('Subtract'); 
+        await calculatorPage.calculate();
+        result = await calculatorPage.getResult();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        expect(result).toBe('');
+
+        await calculatorPage.clickClear();
+        await calculatorPage.fillNumbers('/*', '/*'); 
+        await calculatorPage.calculate();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        result = await calculatorPage.getResult();
+        expect(result).toBe('');
+
+
+        // Fill the fields and click calculate for 'Multiply' method
+        await calculatorPage.clickClear();
+        await calculatorPage.buildSelector('Prototype');
+        await calculatorPage.fillNumbers('asd', 'asd');
+        await calculatorPage.selectOperationDropdown.selectOption('Multiply'); 
+        await calculatorPage.calculate();
+        result = await calculatorPage.getResult();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        expect(result).toBe('');
+
+        await calculatorPage.clickClear();
+        await calculatorPage.fillNumbers('/*', '/*'); 
+        await calculatorPage.calculate();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        result = await calculatorPage.getResult();
+        expect(result).toBe('');
+
+
+        // Fill the fields and click calculate for 'Divide' method
+        await calculatorPage.clickClear();
+        await calculatorPage.buildSelector('Prototype');
+        await calculatorPage.fillNumbers('asd', 'asd');
+        await calculatorPage.selectOperationDropdown.selectOption('Divide'); 
+        await calculatorPage.calculate();
+        result = await calculatorPage.getResult();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        expect(result).toBe('');
+
+        await calculatorPage.clickClear();
+        await calculatorPage.fillNumbers('/*', '/*'); 
+        await calculatorPage.calculate();
+        await expect(calculatorPage.errorMessage).toHaveText('Number 1 is not a number')
+        result = await calculatorPage.getResult();
+        expect(result).toBe('');
+
+
+        // Fill the fields and click calculate for 'Concatenate' method
+        await calculatorPage.clickClear();
+
+        await calculatorPage.buildSelector('Prototype');
+        await calculatorPage.fillNumbers('asd', 'asd');
+        await calculatorPage.selectOperationDropdown.selectOption('Concatenate'); 
+        await calculatorPage.calculate();
+        result = await calculatorPage.getResult();
+        await expect(calculatorPage.errorMessage).toHaveText('')
+        expect(result).toBe('asdasd');
+
+        await calculatorPage.clickClear();
+        await calculatorPage.fillNumbers('/*', '/*'); 
+        await calculatorPage.calculate();
+        await expect(calculatorPage.errorMessage).toHaveText('')
+        result = await calculatorPage.getResult();
+        expect(result).toBe('/*/*');
+
+
+        // Final click on 'Clear'
+        await calculatorPage.clickClear();
+
+
+    });
+
 });

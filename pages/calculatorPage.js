@@ -11,6 +11,7 @@ class CalculatorPage {
         this.answerField = page.locator('#numberAnswerField');
         this.pageTitle = page.locator('div.intro-heading');
         this.clearButton = page.locator('#clearButton');
+        this.errorMessage = page.locator('#errorMsgField');
     }
 
     // Navighează la pagina calculatoare
@@ -41,6 +42,7 @@ class CalculatorPage {
         await this.clearButton.waitFor({ state: 'visible' });
         await this.clearButton.click();
     }
+
 }
 
 module.exports = { CalculatorPage };
